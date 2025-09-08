@@ -1,0 +1,86 @@
+/* General body styling */
+body {
+  background-color: #121212; /* A dark, modern black */
+  color: #f2f2f2; /* A very light gray for text */
+  font-family: 'Montserrat', sans-serif; /* Using a more geometric font */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden; /* Prevents scrollbars */
+}
+
+/* Center container */
+.center {
+  background: #1e1e1e; /* A slightly lighter shade of black */
+  padding: 50px 80px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+  text-align: center;
+  border: 1px solid #333;
+  position: relative;
+  overflow: hidden;
+  animation: slide-in 1s ease-out;
+}
+
+/* Add a subtle glowing border effect */
+.center::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff8c00, #ff4500, #ff8c00);
+  background-size: 400% 400%;
+  z-index: -1;
+  opacity: 0.8;
+  filter: blur(8px);
+  animation: gradient-glow 5s ease-in-out infinite;
+}
+
+@keyframes gradient-glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Banner for the title */
+.banner {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  color: #ff8c00; /* Dark orange */
+  text-transform: uppercase;
+  text-shadow: 0 0 5px rgba(255, 140, 0, 0.5);
+}
+
+/* Clock display */
+.clock {
+  font-size: 6rem;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #ff4500; /* A brighter orange */
+  text-shadow: 0 0 10px rgba(255, 69, 0, 0.8),
+               0 0 20px rgba(255, 69, 0, 0.5);
+  font-family: 'Digital-7', monospace; /* A classic digital-style font if you have it */
+}
+
+/* Fallback for the digital font */
+@font-face {
+  font-family: 'Digital-7';
+  src: url('digital-7.ttf') format('truetype');
+}
